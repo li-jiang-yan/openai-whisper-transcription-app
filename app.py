@@ -1,10 +1,13 @@
 import gradio as gr
+import whisper
+
+model = whisper.load_model('turbo')
 
 
-def greet(name, intensity):
-    return 'Hello, ' + name + '!' * int(intensity)
+def transcribe(file):
+    return model.transcribe(file)['text']
 
 
-demo = gr.Interface(fn=greet, inputs=['text', 'slider'], outputs=['text'], api_name='predict')
+demo = gr.Interface(fn=transcribe, inputs=['file'], outputs=['text'])
 
 demo.launch()
